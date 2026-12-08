@@ -1,36 +1,273 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>No-Life</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+
+<title>No-Life</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+color:#22c55e;
+font-size:50px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+margin-bottom:20px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.progress{
+height:25px;
+background:#334155;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+background:#22c55e;
+width:0%;
+transition:1s;
+}
+
+.quote{
+font-size:20px;
+text-align:center;
+color:#facc15;
+}
+
+.checklist label{
+display:block;
+margin:10px 0;
+font-size:18px;
+}
+
+.weight{
+font-size:30px;
+color:#22c55e;
+font-weight:bold;
+}
+</style>
 </head>
+
 <body>
 
 <div class="container">
 
-    <h1>No-Life</h1>
+<h1>🔥 No-Life</h1>
 
-    <div class="card">
-        <h2>Poe</h2>
-        <p class="weight">85,1 kg</p>
-        <p>Objectif du mois : 80-83 kg</p>
-    </div>
+<div class="card">
+<h2>Progression du défi</h2>
+<p>Jour <span id="dayCount">1</span> sur 150</p>
 
-    <div class="card">
-        <h2>Tab</h2>
-        <p class="weight">159,6 kg</p>
-        <p>Objectif du mois : 154-157 kg</p>
-    </div>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
 
-    <div class="card">
-        <h2>Règles du défi</h2>
-        <p>✅ Pas de boissons sucrées</p>
-        <p>✅ Une seule assiette</p>
-        <p>✅ Marche quotidienne</p>
-    </div>
+<div class="card">
+<div class="quote" id="quote"></div>
+</div>
+
+<div class="card">
+<h2>Poe</h2>
+
+<p>Poids de départ : 85.1 kg</p>
+
+<input type="number" id="poeWeight" placeholder="Poids actuel">
+
+<button onclick="saveWeights()">Sauvegarder</button>
+
+<p class="weight" id="poeResult"></p>
+</div>
+
+<div class="card">
+<h2>Tab</h2>
+
+<p>Poids de départ : 159.6 kg</p>
+
+<input type="number" id="tabWeight" placeholder="Poids actuel">
+
+<button onclick="saveWeights()">Sauvegarder</button>
+
+<p class="weight" id="tabResult"></p>
+</div>
+
+<div class="card">
+
+<h2>Checklist du jour</h2>
+
+<div class="checklist">
+
+<label>
+<input type="checkbox" id="soda">
+ Pas de boissons sucrées
+</label>
+
+<label>
+<input type="checkbox" id="assiette">
+ Une seule assiette
+</label>
+
+<label>
+<input type="checkbox" id="marche">
+ Marche quotidienne
+</label>
+
+<label>
+<input type="checkbox" id="eau">
+ 2L d'eau
+</label>
 
 </div>
+
+</div>
+
+</div>
+
+<script>
+
+const quotes=[
+
+"Chaque pas compte.",
+
+"Dans cinq mois tu seras fier d'avoir commencé.",
+
+"La discipline bat la motivation.",
+
+"Ne vise pas la perfection. Vise la constance.",
+
+"Le futur toi te remerciera.",
+
+"Une journée ratée n'annule pas tes progrès.",
+
+"Plus fort qu'hier.",
+
+"Le changement vient des petites actions répétées."
+
+];
+
+document.getElementById("quote").innerText=
+quotes[Math.floor(Math.random()*quotes.length)];
+
+function saveWeights(){
+
+let poe=document.getElementById("poeWeight").value;
+let tab=document.getElementById("tabWeight").value;
+
+localStorage.setItem("poeWeight",poe);
+localStorage.setItem("tabWeight",tab);
+
+if(poe){
+
+let lost=(85.1-poe).toFixed(1);
+
+document.getElementById("poeResult").innerText=
+"Perdu : "+lost+" kg";
+}
+
+if(tab){
+
+let lost=(159.6-tab).toFixed(1);
+
+document.getElementById("tabResult").innerText=
+"Perdu : "+lost+" kg";
+}
+
+}
+
+function loadData(){
+
+let poe=localStorage.getItem("poeWeight");
+let tab=localStorage.getItem("tabWeight");
+
+if(poe){
+
+document.getElementById("poeWeight").value=poe;
+
+document.getElementById("poeResult").innerText=
+"Perdu : "+(85.1-poe).toFixed(1)+" kg";
+}
+
+if(tab){
+
+document.getElementById("tabWeight").value=tab;
+
+document.getElementById("tabResult").innerText=
+"Perdu : "+(159.6-tab).toFixed(1)+" kg";
+}
+
+}
+
+loadData();
+
+const startDate=new Date("2026-12-01");
+
+const today=new Date();
+
+const diff=Math.floor(
+(today-startDate)/(1000*60*60*24)
+);
+
+const day=Math.max(1,diff+1);
+
+document.getElementById("dayCount").innerText=day;
+
+const percent=Math.min((day/150)*100,100);
+
+document.getElementById("progressBar").style.width=
+percent+"%";
+
+["soda","assiette","marche","eau"].forEach(id=>{
+
+const element=document.getElementById(id);
+
+element.checked=
+localStorage.getItem(id)==="true";
+
+element.addEventListener("change",()=>{
+
+localStorage.setItem(id,element.checked);
+
+});
+
+});
+
+</script>
 
 </body>
 </html>
